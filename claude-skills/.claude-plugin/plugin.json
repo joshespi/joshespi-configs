@@ -1,0 +1,9 @@
+{
+  "name": "espi-skills",
+  "version": "1.0.0",
+  "description": "Josh Espi's personal workflow skills: espi-commit (plan commits) and espi-review (simplify + caveman-review pass).",
+  "author": {
+    "name": "Josh Espinoza"
+  },
+  "repository": "https://github.com/joshespi/joshespi-configs"
+}

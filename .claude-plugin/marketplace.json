@@ -1,0 +1,16 @@
+{
+  "name": "joshespi",
+  "owner": {
+    "name": "Josh Espinoza"
+  },
+  "metadata": {
+    "description": "Josh Espi's personal Claude Code plugins."
+  },
+  "plugins": [
+    {
+      "name": "espi-skills",
+      "source": "./claude-skills",
+      "description": "Josh Espi's personal workflow skills: espi-commit (plan commits) and espi-review (simplify + caveman-review pass)."
+    }
+  ]
+}

@@ -19,8 +19,8 @@ def render_entries(entries: list, indent: int) -> list[str]:
     pad = "    " * indent
     lines = []
     for entry in entries:
-        title = html.escape(entry.get("title", ""))
-        url = entry.get("url", "")
+        title = html.escape(entry.get("title", ""), quote=False)
+        url = html.escape(entry.get("url", ""))
         lines.append(f'{pad}<DT><A HREF="{url}">{title}</A>')
     return lines
 
@@ -39,7 +39,7 @@ def render_section(name: str, value, indent: int) -> list[str]:
         return []
 
     return [
-        f"{pad}<DT><H3>{html.escape(folder_name)}</H3>",
+        f"{pad}<DT><H3>{html.escape(folder_name, quote=False)}</H3>",
         f"{pad}<DL><p>",
         *inner,
         f"{pad}</DL>",
@@ -59,7 +59,11 @@ def build(input_path: Path, output_path: Path) -> None:
     ]
 
     for section_name, section_value in data.items():
-        lines.extend(render_section(section_name, section_value, indent=1))
+        # Top-level [[x]] arrays are entries with no folder.
+        if isinstance(section_value, list):
+            lines.extend(render_entries(section_value, indent=1))
+        else:
+            lines.extend(render_section(section_name, section_value, indent=1))
 
     lines.append("</DL>")
 
