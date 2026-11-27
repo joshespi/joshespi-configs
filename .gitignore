@@ -1,1 +1,4 @@
 bookmarks/bookmarks_import.html
+
+# Raw SponsorBlock exports contain the private userID; save via sponsorblock/save.py
+SponsorBlockConfig_*.json

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "untrap_options_state",
+    "value": {
+      "untrap_channel_hide_channel_menu_button_shorts": true,
+      "untrap_channel_hide_home_tab_section_shorts": true,
+      "untrap_global_add_summarize_button": true,
+      "untrap_global_disable_video_autoplay": true,
+      "untrap_global_hide_all_ads": true,
+      "untrap_global_hide_all_shorts": true,
+      "untrap_global_skip_video_ads": true,
+      "untrap_home_hide_ads_first_slot": true,
+      "untrap_home_hide_banners_ads_with_close": true,
+      "untrap_home_hide_header_with_categories": true,
+      "untrap_home_hide_shorts_row": true,
+      "untrap_home_hide_suggestion_mixes": true,
+      "untrap_home_hide_suggestions": true,
+      "untrap_home_hide_trending_etc": true,
+      "untrap_search_hide_ads_promoted_videos": true,
+      "untrap_search_hide_ads_promoted_websites": true,
+      "untrap_search_hide_ads_suggested_products": true,
+      "untrap_search_hide_results_shorts": true,
+      "untrap_sidebar_hide_button_shorts": true,
+      "untrap_subscriptions_hide_shorts": true,
+      "untrap_video_page_auto_expand_description": true,
+      "untrap_video_page_auto_shows_chapters_in_sidebar": true,
+      "untrap_video_page_auto_theater_mode": true,
+      "untrap_video_page_center_content": true,
+      "untrap_video_page_description_hide_about_button": true,
+      "untrap_video_page_description_hide_channel_info": true,
+      "untrap_video_page_description_hide_transcript_block": true,
+      "untrap_video_page_description_hide_videos_button": true,
+      "untrap_video_page_disable_autoplay": true,
+      "untrap_video_page_disable_like_animation": true,
+      "untrap_video_page_hide_badge_fundraiser": true,
+      "untrap_video_page_hide_badge_verified": true,
+      "untrap_video_page_hide_button_clip": true,
+      "untrap_video_page_hide_button_download": true,
+      "untrap_video_page_hide_button_join": true,
+      "untrap_video_page_hide_button_more": true,
+      "untrap_video_page_hide_button_save": true,
+      "untrap_video_page_hide_button_share": true,
+      "untrap_video_page_hide_button_subscribe": true,
+      "untrap_video_page_hide_button_thanks": true,
+      "untrap_video_page_hide_comment_creator_heart": true,
+      "untrap_video_page_hide_comments": true,
+      "untrap_video_page_hide_comments_replies": true,
+      "untrap_video_page_hide_doctor_license": true,
+      "untrap_video_page_hide_fundraiser": true,
+      "untrap_video_page_hide_includes_paid_promotion": true,
+      "untrap_video_page_hide_live_chat": true,
+      "untrap_video_page_hide_merch_shelf": true,
+      "untrap_video_page_hide_metadata_row": true,
+      "untrap_video_page_hide_related_categories": true,
+      "untrap_video_page_hide_related_videos": true,
+      "untrap_video_page_hide_shorts_from_sidebar": true,
+      "untrap_video_page_hide_shorts_in_description": true,
+      "untrap_video_page_hide_suggestions_ads": true,
+      "untrap_video_page_hide_video_description_hashtags": true,
+      "untrap_video_player_hide_autoplay_button": true,
+      "untrap_video_player_hide_end_screen_infos": true,
+      "untrap_video_player_hide_end_screen_suggestions": true,
+      "untrap_video_player_hide_more_from_button": true,
+      "untrap_video_player_hide_most_replayed_on_hover": true,
+      "untrap_video_player_hide_play_next_button": true,
+      "untrap_video_player_hide_video_watermark": true
+    }
+  },
+  {
+    "id": "untrap_system_config",
+    "value": {
+      "untrap_meta": {
+        "init": {
+          "untrap_extension_init_date": "12.04.2026",
+          "untrap_extension_init_time": "13:29"
+        },
+        "untrap_current_version_on_settings_release": "1.0.22",
+        "untrap_next_date_to_update": "13.04.2026",
+        "updateSchedule": {
+          "untrap_schedule_update_hour": 13,
+          "untrap_schedule_update_week_day": 1
+        }
+      },
+      "untrap_shared_state": {
+        "untrap_gradient_current_date": "2026-04-12",
+        "untrap_gradient_index": 1
+      }
+    }
+  }
+]

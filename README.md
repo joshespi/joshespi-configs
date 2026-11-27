@@ -4,11 +4,33 @@
 
 Settings for [Untrap](https://untrap.app/), a YouTube distraction blocker.
 
-To restore: open Untrap settings and use the import string in `untrapForYoutubeSettings.txt`.
+Settings live as readable JSON in `untrap/settings.json`, so diffs show which toggles changed. Untrap itself imports and exports a base64 string; `untrap/encode.py` converts between the two (Python 3, no dependencies).
+
+To restore, print the import string and paste it into Untrap's import box:
+
+```bash
+python3 untrap/encode.py
+```
+
+To save a new export from Untrap:
+
+```bash
+python3 untrap/encode.py --decode "<export string>"
+```
+
+## SponsorBlock
+
+Settings for [SponsorBlock](https://sponsor.ajay.app/) in `sponsorblock/config.json`. To restore: SponsorBlock options → Backup/Restore → import the file.
+
+To save a new export, run the script below instead of copying the file in. It strips `userID` (SponsorBlock's private login token) before writing `config.json`:
+
+```bash
+python3 sponsorblock/save.py <path to SponsorBlockConfig_*.json>
+```
 
 ## Bookmarks
 
-Browser bookmarks managed via TOML. Edit `bookmarks/bookmarks.toml`, 
+Browser bookmarks managed via TOML. Edit `bookmarks/bookmarks.toml`,
 then run:
 
 ### if Python is installed
@@ -21,8 +43,10 @@ Requires Python 3.11+. Import the generated `bookmarks_import.html` into any bro
 
 ### if Docker is installed
 
+Run from the repo root:
+
 ```powershell
-docker run --rm -v "c:\Users\joshe\Documents\joshespi-configs\bookmarks:/work" -w /work python:3.11-alpine python3 bookmarks_build.py
+docker run --rm -v "${PWD}\bookmarks:/work" -w /work python:3.11-alpine python3 bookmarks_build.py
 ```
 
 ## Claude Code skills
@@ -36,7 +60,7 @@ To install, run inside Claude Code:
 /plugin install espi-skills@joshespi
 ```
 
-Skills are then available as `/espi-skills:espi-commit` and `/espi-skills:espi-review`. Pull updates with `/plugin marketplace update joshespi`. Bump `version` in `claude-skills/.claude-plugin/plugin.json` when releasing changes.
+Skills are then available as `/espi-skills:espi-commit` and `/espi-skills:espi-review`. Pull updates with `/plugin marketplace update joshespi`.
 
 These skills call `caveman-commit`, `caveman-review`, and `simplify`, so install caveman too ([JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)).
 
