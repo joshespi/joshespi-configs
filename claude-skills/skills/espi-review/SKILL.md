@@ -37,6 +37,8 @@ Used for both refactors (Phases 1 and 3) and test overhauls (Phase 4).
   - **Risks / open questions**
   - **Suggested scope**: what is in and out
 - Test plan sections also list the untested behaviors/cases to cover and the test command to verify.
+- Plan files are temporary. Start each one with this line so the session that picks it up knows: `> Delete this file once every section below is done (or moved elsewhere). Remove a section as soon as it's completed.`
+- Before writing a new plan file, check the plan folder for existing ones. If a plan's work is already done in the code, tell the user and offer to delete it. Never leave a finished plan file behind.
 - Tell the user the file path, and that they can start a new session with it as the brief. Do not start that session yourself.
 
 ## Phase 2: Caveman review
