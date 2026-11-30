@@ -22,10 +22,10 @@ Run `/caveman-commit` style analysis on the working tree, then hand the user the
    - Decide the next version now (patch/minor/major, one-line reason), using the highest tag AND the version files. Pick a version no existing tag uses. Never plan to move or delete an existing tag.
    - If the repo has a changelog: make sure it has an entry for the new version covering these changes. Rename an "Unreleased" heading to the new version, or add a new entry in the file's existing style. Do not invent entries for past versions.
    - If version files exist: bump every one to the new version so they agree with each other and the tag.
-   - Edit these files yourself (editing is allowed; staging/committing is not), and include them in the commit's file list.
+   - Edit these files yourself (editing is allowed; staging/committing is not), and include them in the last commit's file list.
    - If tags, version files, and changelog disagree (e.g. toc says 1.7.0, latest tag 1.8.0, changelog has no 1.8.0), use AskUserQuestion to settle the target version before editing. Mention any gap you left alone in one line.
    - If the repo has no changelog, no version files, and no tags: skip this step.
-3. Default to ONE commit. Only split when the changes are clearly unrelated pieces of work that would make sense shipped separately (e.g. a bug fix plus an unrelated feature). Do NOT split one feature into layers (migration / model / controller / route / view / tests): that is a single commit. Do NOT split just because commit 2 depends on commit 1. When in doubt, one commit. For a single-feature change, a short broad message is fine (e.g. "Add email intake form work").
+3. One commit per feature or fix. If the changes hold two features, or a feature plus an unrelated fix, they get separate commits, even when they are small or touch nearby code. Keep each feature whole: do NOT split one feature into layers (migration / model / controller / route / view / tests). Dependencies between features are fine; order the commits so each builds on the last. Small unrelated chores (docs, config, dependency bumps) get their own commit. If a single file mixes two features, put it in the commit it mostly belongs to and say so in one line, suggesting `git add -p <file>` if the user wants to split it. For a single-feature change, a short broad message is fine (e.g. "Add email intake form work").
 4. For each commit write a caveman-commit message:
    - Imperative, subject ≤50 chars, no trailing period, no prefix.
    - Body only if the "why" is not obvious (wrap ~72 cols, terse).
@@ -48,7 +48,7 @@ path/one.ts path/two.ts docs/readme.md
    - Use paths relative to repo root exactly as `git status` shows.
 
 6. **Version tag (MANDATORY final section, never skip silently).**
-   - Use the version decided in step 2. Version files and changelog are already updated and in the commit, so the tag lands on the right commit.
+   - Use the version decided in step 2. Version files and changelog are already updated and in the last commit, so the tag lands on the right commit.
    - If tags or a version file exist: print the tag commands for that version:
      ```powershell
      git tag -a vX.Y.Z -m "vX.Y.Z"
