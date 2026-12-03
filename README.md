@@ -51,7 +51,7 @@ docker run --rm -v "${PWD}\bookmarks:/work" -w /work python:3.11-alpine python3 
 
 ## Claude Code skills
 
-Personal skills (`espi-commit`, `espi-review`) packaged as the `espi-skills` plugin in `claude-skills/`, published through this repo's marketplace (`.claude-plugin/marketplace.json`).
+Personal skills (`espi-commit`, `espi-review`, `espi-rewrite`) packaged as the `espi-skills` plugin in `claude-skills/`, published through this repo's marketplace (`.claude-plugin/marketplace.json`).
 
 To install, run inside Claude Code:
 
@@ -60,8 +60,8 @@ To install, run inside Claude Code:
 /plugin install espi-skills@joshespi
 ```
 
-Skills are then available as `/espi-skills:espi-commit` and `/espi-skills:espi-review`. Pull updates with `/plugin marketplace update joshespi`.
+Skills are then available as `/espi-skills:<name>`. Pull updates with `/plugin marketplace update joshespi`.
 
-These skills call `caveman-commit`, `caveman-review`, and `simplify`, so install caveman too ([JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)).
+`espi-commit` and `espi-review` call `caveman-commit`, `caveman-review`, and `simplify`, so install caveman too ([JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)).
 
 Manual alternative: copy each folder in `claude-skills/skills/` into `~/.claude/skills/`. Don't do both: if the plugin is installed, delete `~/.claude/skills/espi-*` so each skill loads only once.

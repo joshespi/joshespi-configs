@@ -1,7 +1,7 @@
 {
   "name": "espi-skills",
-  "version": "1.1.2",
-  "description": "Josh Espi's personal workflow skills: espi-commit (plan commits) and espi-review (simplify + caveman-review + test coverage pass).",
+  "version": "1.2.0",
+  "description": "Josh Espi's personal workflow skills for planning commits, reviewing changes, and rewriting messages.",
   "author": {
     "name": "Josh Espinoza"
   },

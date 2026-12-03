@@ -10,7 +10,7 @@
     {
       "name": "espi-skills",
       "source": "./claude-skills",
-      "description": "Josh Espi's personal workflow skills: espi-commit (plan commits) and espi-review (simplify + caveman-review + test coverage pass)."
+      "description": "Josh Espi's personal workflow skills for planning commits, reviewing changes, and rewriting messages."
     }
   ]
 }
