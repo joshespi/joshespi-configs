@@ -1,11 +1,11 @@
 ---
 name: espi-review
-description: The user's review process for current changes. Runs /simplify, then /caveman-review and fixes the worthwhile nits, then checks test coverage of the changed code, applying small test fixes. Big refactors and test overhauls get parked in plan files for separate sessions. Asks the user about judgement calls throughout. Trigger on "/espi-review", "espi review", or "run my review process".
+description: The user's review process for current changes. Runs /simplify, then /caveman-review plus Matt Pocock's standards/spec code-review, and fixes the worthwhile nits, then checks test coverage of the changed code, applying small test fixes. Big refactors and test overhauls get parked in plan files for separate sessions. Asks the user about judgement calls throughout. Trigger on "/espi-review", "espi review", or "run my review process".
 ---
 
 # espi-review
 
-Four phases, in order: simplify, caveman-review, fix nits, test coverage. Do not skip ahead or reorder.
+Four phases, in order: simplify, reviews, fix nits, test coverage. Do not skip ahead or reorder.
 
 ## Hard rules
 
@@ -41,15 +41,21 @@ Used for both refactors (Phases 1 and 3) and test overhauls (Phase 4).
 - Before writing a new plan file, check the plan folder for existing ones. If a plan's work is already done in the code, tell the user and offer to delete it. Never leave a finished plan file behind.
 - Tell the user the file path, and that they can start a new session with it as the brief. Do not start that session yourself.
 
-## Phase 2: Caveman review
+## Phase 2: Reviews
 
-1. Only after Phase 1 is finished, invoke the `caveman-review` skill on the current diff (which now includes the simplify changes).
-2. Show its findings to the user as-is, one line each: location, problem, fix.
-3. Do not fix anything yet.
+Only after Phase 1 is finished. Both reviews see the current diff, which now includes the simplify changes.
+
+1. **Caveman review**: invoke `caveman-review`. It catches bugs, risks, and nits line by line.
+2. **Standards + spec review**: invoke `mattpocock-skills:code-review`. It checks the diff against the repo's documented standards (plus Fowler smell baseline) and against the originating issue/spec, in parallel sub-agents.
+   - Fixed point: the merge-base with the default branch (or `HEAD` for uncommitted-only work). Don't ask for it unless neither resolves. In whole-codebase mode (no diff), skip this review and say so in one line.
+   - If no spec is found, ask the user once where it is; if there isn't one, let it skip the Spec axis.
+   - If the skill is not installed, say so in one line and continue with caveman-review alone.
+3. Show the caveman findings as-is (one line each: location, problem, fix), then the `## Standards` and `## Spec` sections. Drop findings that duplicate a caveman line.
+4. Do not fix anything yet.
 
 ## Phase 3: Fix nits
 
-1. Triage the caveman-review findings into:
+1. Triage the findings from both reviews into:
    - **Worthwhile**: real improvements that are cheap and safe.
    - **Skip**: subjective, churny, or not worth the diff noise.
    - **Bigger than a nit**: belongs in the refactor plan file (append to it, or create it per the rules above).
