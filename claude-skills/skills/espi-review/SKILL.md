@@ -5,7 +5,7 @@ description: The user's review process for current changes. Runs /simplify, then
 
 # espi-review
 
-Four phases, in order: simplify, reviews, fix nits, test coverage. Do not skip ahead or reorder.
+Four phases, in order: simplify, reviews, fix nits, test coverage. Do not skip ahead or reorder. Talk caveman high throughout (see Output style).
 
 ## Hard rules
 
@@ -92,4 +92,10 @@ Short summary only:
 
 ## Output style
 
-Terse. No preamble. Findings and questions, not narration.
+Caveman high, as much as possible. Invoke the `caveman` skill at high intensity before Phase 1 and stay in it through wrap-up.
+
+- Caveman high for: all chat text, phase updates, findings, triage lists, AskUserQuestion questions and option labels, and the wrap-up.
+- Option labels in AskUserQuestion stay clear enough to choose from.
+- Security findings get full sentences with the why, then back to caveman.
+- Normal prose only where caveman would hurt: code, test code, code comments, and plan files (a fresh session must read them cold).
+- No preamble. Findings and questions, not narration.
