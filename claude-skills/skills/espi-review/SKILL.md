@@ -27,7 +27,8 @@ Four phases, in order: simplify, reviews, fix nits, test coverage. Do not skip a
 
 Used for both refactors (Phases 1 and 3) and test overhauls (Phase 4).
 
-- Location: follow an existing convention if the repo has one (`docs/plans/`, `docs/refactors/`, `plans/`). Otherwise ask the user where it should go; suggest `docs/plans/<short-kebab-topic>.md`.
+- Location: always `docs/plans/`. espi-work-plan reads this section, so keep its name.
+- Finding existing plan files: search the whole repo, gitignored files included (skip `.git/` and dependency folders), for the header line below. Plan files have lived in other folders before (`docs/refactors/`, `plans/`, others). Any found outside `docs/plans/` → offer to migrate them there, and to remove `.gitignore` lines that only existed to hide the old folder.
 - One file per kind per review run: refactors in one (e.g. `refactor-<topic>.md`), test work in another (e.g. `tests-<topic>.md`). One section per item.
 - Write it so a fresh session with no context can pick it up. Each section:
   - **Title**
@@ -38,7 +39,7 @@ Used for both refactors (Phases 1 and 3) and test overhauls (Phase 4).
   - **Suggested scope**: what is in and out
 - Test plan sections also list the untested behaviors/cases to cover and the test command to verify.
 - Plan files are temporary. Start each one with this line so the session that picks it up knows: `> Delete this file once every section below is done (or moved elsewhere). Remove a section as soon as it's completed.`
-- Before writing a new plan file, check the plan folder for existing ones. If a plan's work is already done in the code, tell the user and offer to delete it. Never leave a finished plan file behind.
+- Before writing a new plan file, find existing ones (see above). If a plan's work is already done in the code, tell the user and offer to delete it. Never leave a finished plan file behind.
 - Tell the user the file path, and that they can start a new session with it as the brief. Do not start that session yourself.
 
 ## Phase 2: Reviews
