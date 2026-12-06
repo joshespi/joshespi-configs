@@ -10,7 +10,7 @@
     {
       "name": "espi-skills",
       "source": "./claude-skills",
-      "description": "Josh Espi's personal workflow skills for planning commits, reviewing changes, and rewriting messages."
+      "description": "Josh Espi's personal workflow skills."
     }
   ]
 }

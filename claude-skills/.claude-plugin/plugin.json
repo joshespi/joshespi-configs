@@ -1,7 +1,7 @@
 {
   "name": "espi-skills",
-  "version": "1.4.0",
-  "description": "Josh Espi's personal workflow skills for planning commits, reviewing changes, and rewriting messages.",
+  "version": "1.5.0",
+  "description": "Josh Espi's personal workflow skills.",
   "author": {
     "name": "Josh Espinoza"
   },
