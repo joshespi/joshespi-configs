@@ -1,6 +1,6 @@
 ---
 name: espi-review
-description: The user's review process for current changes. Runs /simplify, then /caveman-review plus Matt Pocock's standards/spec code-review, and fixes the worthwhile nits, then checks test coverage of the changed code, applying small test fixes. Big refactors and test overhauls get parked in plan files for separate sessions. Asks the user about judgement calls throughout. Trigger on "/espi-review", "espi review", or "run my review process".
+description: The user's review process for current changes. Runs /simplify, then /caveman-review, Matt Pocock's standards/spec code-review, and /security-review, and fixes the worthwhile nits, then checks test coverage of the changed code, applying small test fixes. Big refactors and test overhauls get parked in plan files for separate sessions. Asks the user about judgement calls throughout. Trigger on "/espi-review", "espi review", or "run my review process".
 ---
 
 # espi-review
@@ -62,23 +62,26 @@ How hard a change is to revert. Other espi skills read this section, so keep its
 
 ## Phase 2: Reviews
 
-Only after Phase 1 is finished. Both reviews see the current diff, which now includes the simplify changes.
+Only after Phase 1 is finished. All three reviews see the current diff, which now includes the simplify changes.
 
 1. **Caveman review**: invoke `caveman-review`. It catches bugs, risks, and nits line by line.
 2. **Standards + spec review**: invoke `mattpocock-skills:code-review`. It checks the diff against the repo's documented standards (plus Fowler smell baseline) and against the originating issue/spec, in parallel sub-agents.
    - Fixed point: the merge-base with the default branch (or `HEAD` for uncommitted-only work). Don't ask for it unless neither resolves. In whole-codebase mode (no diff), skip this review and say so in one line.
    - If no spec is found, ask the user once where it is; if there isn't one, let it skip the Spec axis, and in the same question offer to write a spec plan file (see Plan files) so a later session can create the repo's spec.
-   - If the skill is not installed, say so in one line and continue with caveman-review alone.
-3. Show the caveman findings as-is (one line each: location, problem, fix), then the `## Standards` and `## Spec` sections. Drop findings that duplicate a caveman line.
-4. Do not fix anything yet.
+   - If the skill is not installed, say so in one line and continue with the other reviews.
+3. **Security review**: invoke `security-review`. It checks the pending changes for vulnerabilities (injection, auth/permission gaps, secrets, unsafe input handling, etc.).
+   - In whole-codebase mode (no diff), pass the file set from Hard rules explicitly in place of the pending changes.
+   - If the skill is not installed, say so in one line and continue with the other reviews.
+4. Show the caveman findings as-is (one line each: location, problem, fix), then the `## Standards` and `## Spec` sections, then a `## Security` section (full sentences, see Output style). Drop findings that duplicate an earlier line; if a caveman line is a security issue, keep it under Security instead.
+5. Do not fix anything yet.
 
 ## Phase 3: Fix nits
 
-1. Triage the findings from both reviews into:
+1. Triage the findings from all three reviews into:
    - **Worthwhile**: real improvements that are cheap and safe.
    - **Skip**: subjective, churny, or not worth the diff noise.
    - **Bigger than a nit**: belongs in the refactor plan file (append to it, or create it per the rules above).
-2. Ask the user to confirm the triage, especially anything in Skip. Let them move items between buckets. Tag each item `[2-way]` or `[1-way]`; one-way items carry their blast radius.
+2. Ask the user to confirm the triage, especially anything in Skip. Never put a security finding in Skip without the user's explicit yes. Let them move items between buckets. Tag each item `[2-way]` or `[1-way]`; one-way items carry their blast radius.
 3. Apply the confirmed worthwhile fixes.
 4. If a fix turns out larger or riskier than expected, stop, and ask whether to do it or move it to the plan file.
 
@@ -105,7 +108,7 @@ Runs last so it checks the final code, including Phase 1 and 3 changes.
 Short summary only:
 - What simplify changed
 - Plan file paths, if any were written
-- Which nits were fixed, which were skipped
+- Which nits and security findings were fixed, which were skipped or parked
 - Tests added/fixed, test run result, and coverage gaps left open
 - Next step: `/espi-commit`
 
@@ -113,8 +116,8 @@ Short summary only:
 
 Caveman high, as much as possible. Invoke the `caveman` skill at high intensity before Phase 1 and stay in it through wrap-up.
 
-- Caveman high for: all chat text, phase updates, findings, triage lists, AskUserQuestion questions and option labels, and the wrap-up.
-- Option labels in AskUserQuestion stay clear enough to choose from.
+- Caveman high for: all chat text, phase updates, findings, triage lists, and the wrap-up.
+- Questions to the user are the exception: write AskUserQuestion questions, option labels and descriptions, and any question asked in chat, in plain, complete sentences (no caveman), so the user can understand and answer them. Back to caveman after.
 - Security findings get full sentences with the why, then back to caveman.
 - Normal prose only where caveman would hurt: code, test code, code comments, and plan files (a fresh session must read them cold).
 - No preamble. Findings and questions, not narration.

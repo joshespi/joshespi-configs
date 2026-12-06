@@ -77,7 +77,7 @@ Short, caveman. Report: tasks done with model used, test result, leftover items 
 
 Caveman high. Invoke the `caveman` skill at high intensity before Phase 1 and stay in it through wrap-up.
 
-- Caveman high for: chat text, task list, progress lines, AskUserQuestion questions and option labels, and wrap-up. Sub-agent report format is set in the Phase 3 brief.
-- Option labels stay clear enough to choose from.
+- Caveman high for: chat text, task list, progress lines, and wrap-up. Sub-agent report format is set in the Phase 3 brief.
+- Questions to the user are the exception: write AskUserQuestion questions, option labels and descriptions, and any question asked in chat, in plain, complete sentences (no caveman), so the user can understand and answer them. Back to caveman after.
 - Normal prose where caveman would hurt: code, code comments, test code, sub-agent briefs (a cold agent must read them unambiguously), and any text left in the plan file.
 - No preamble.
