@@ -7,7 +7,7 @@ description: Work a refactor/test plan file (or several, or plain instructions) 
 
 Goal: every item in the plan done and verified, and only the plan file's header line left, so it is ready to delete. Main agent orchestrates; sub-agents do the reading and editing. Talk caveman high throughout (see Output style).
 
-Plan files follow the "Plan files" section of `../espi-review/SKILL.md` (location, how to find them, section fields, header line). Read that section once before Phase 1. When removing sections, keep the header line; the file is finished when only the header line remains.
+Plan files follow the "Plan files" section of `../espi-review/SKILL.md` (location, how to find them, section fields, header line). Door labels and blast radius follow its "Doors" section. Read both sections once before Phase 1. When removing sections, keep the header line; the file is finished when only the header line remains.
 
 ## Hard rules
 
@@ -16,6 +16,7 @@ Plan files follow the "Plan files" section of `../espi-review/SKILL.md` (locatio
 - Never trust a sub-agent's report alone. Check its `git diff --stat` and run the verify command before marking a task done.
 - Never weaken or delete an assertion to get tests green. Code wrong → stop and ask.
 - Two writers never touch the same file at the same time.
+- One-way door (see Doors) → never run it, or brief a sub-agent to, without the user's yes after you've stated its blast radius.
 
 ## Phase 1: Find the plan
 
@@ -30,9 +31,10 @@ Plan files follow the "Plan files" section of `../espi-review/SKILL.md` (locatio
    - **Done when**: concrete check (test command, behavior, grep comes up empty)
    - **Depends on**: other tasks, if any
    - **Model**: see Model choice
+   - **Door**: `[2-way]` or `[1-way]`. Take the plan's Door field, but recheck it against the code; plans go stale.
 2. Find dependencies and file overlap (two-writers rule, see Hard rules).
-3. Collect every open question: the plan's "Risks / open questions", anything ambiguous, anything where the approach is a choice. Ask them all in one batched AskUserQuestion before starting work. Fold the answers into the task briefs.
-4. Show the task list in caveman: one line each, `#n [model] goal — files — deps`. Then start. Don't wait for a go-ahead unless questions came up that changed the plan shape.
+3. Collect every open question: the plan's "Risks / open questions", anything ambiguous, anything where the approach is a choice, and every one-way task (with its blast radius and your go / make-it-two-way / park call). Ask them all in one batched AskUserQuestion before starting work. Fold the answers into the task briefs.
+4. Show the task list in caveman: one line each, `#n [model] [door] goal — files — deps`. Then start. Don't wait for a go-ahead unless questions came up that changed the plan shape.
 
 ## Model choice
 
@@ -52,7 +54,7 @@ Spend main-model tokens only where they pay off.
    - User answers that apply
    - Files it may write; files it must not touch
    - The done-when check and the test command
-   - Rules: paste the Hard rules that apply to it, plus: don't edit the plan file; don't widen scope; stop and report if the task is bigger or different than described
+   - Rules: paste the Hard rules that apply to it, plus: don't edit the plan file; don't widen scope; stop and report if the task is bigger or different than described, or if it turns into a one-way door the brief didn't approve
    - Report format: caveman, short. Files changed, what was done, verify result, anything left or surprising. No diff dumps.
 3. On each result:
    - Check it: `git diff --stat`, then run the done-when check yourself, scoped tests only (never the full suite here). Read the hunks only when the stat looks off (unexpected files, unexpected size) or the task was design-heavy.

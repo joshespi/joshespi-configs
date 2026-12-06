@@ -10,6 +10,7 @@ Four phases, in order: simplify, reviews, fix nits, test coverage. Do not skip a
 ## Hard rules
 
 - ALWAYS ask the user (AskUserQuestion) on judgement calls. Never silently decide scope, skip a finding, or pick between reasonable approaches. Batch related questions into one prompt.
+- Every change you propose or discuss gets a door label (see Doors). A one-way door is never applied without the user's yes, after you've stated its blast radius.
 - NEVER commit, push, stage, tag, or touch GitHub. Leave changes in the working tree. When done, suggest `/espi-commit`.
 - Review the current diff (working tree vs. default branch/HEAD) unless the user names a different target.
 - If there is no diff to review (repo has no commits so no HEAD, everything is untracked, or the diff is empty), do NOT ask for a scope. Assume the user wants the ENTIRE codebase reviewed: all tracked and untracked source files, excluding gitignored files, dependencies, build output, and lockfiles. Say in one line that you're reviewing the whole codebase, then proceed. Pass that file set explicitly to `simplify` and `caveman-review` in place of a diff, and use it as the coverage target in Phase 4.
@@ -20,7 +21,7 @@ Four phases, in order: simplify, reviews, fix nits, test coverage. Do not skip a
 2. While it runs, sort what comes up into two buckets:
    - **Do now**: small, local cleanups. Apply them.
    - **Needs its own session**: major refactors (touches many files, changes architecture or public APIs, needs design or sequencing, risky without scoping). Do NOT attempt these.
-3. For anything ambiguous between the buckets, or any cleanup that changes behavior or API shape, ask the user before applying.
+3. For anything ambiguous between the buckets, or any cleanup that changes behavior or API shape, ask the user before applying. A one-way door is never "Do now" without asking; include its blast radius in the question.
 4. If the "own session" bucket is non-empty, write a plan file (see below). If it's empty, skip the file and say nothing about it.
 
 ## Plan files
@@ -35,12 +36,29 @@ Used for both refactors (Phases 1 and 3) and test overhauls (Phase 4).
   - **Why**: the problem, in a sentence or two
   - **Where**: files/functions, with paths
   - **Proposed approach**: rough shape, not a full design
+  - **Door**: one-way or two-way (see Doors). One-way → add the blast radius.
   - **Risks / open questions**
   - **Suggested scope**: what is in and out
 - Test plan sections also list the untested behaviors/cases to cover and the test command to verify.
+- Spec plan (`spec-<topic>.md`, Phase 2, only on the user's yes): what the repo does as far as the code shows, where the spec should live, what it should cover (behaviors, inputs/outputs, constraints, out of scope), sources to draw from (README, issues, tests, commit history), and open questions only the user can answer.
 - Plan files are temporary. Start each one with this line so the session that picks it up knows: `> Delete this file once every section below is done (or moved elsewhere). Remove a section as soon as it's completed.`
 - Before writing a new plan file, find existing ones (see above). If a plan's work is already done in the code, tell the user and offer to delete it. Never leave a finished plan file behind.
 - Tell the user the file path, and that they can start a new session with it as the brief. Do not start that session yourself.
+
+## Doors
+
+How hard a change is to revert. Other espi skills read this section, so keep its name.
+
+- **Two-way door**: cheap to undo. A `git revert` puts things back and nothing outside the repo noticed. Internal refactors, renames inside the codebase, tests, UI copy, code behind a flag that's off.
+- **One-way door**: hard or impossible to undo once it ships or runs. Migrations that drop or rewrite data, data deletes, changes to a public API, event, or file format that others consume, stored data in a new shape, auth/permission changes, anything sent outside (emails, webhooks, published packages, tags), removing something other repos or users depend on.
+- Label each change when you propose, triage, or ask about it: `[2-way]` or `[1-way]`. Two-way → keep moving, no extra talk.
+- One-way → before asking whether to continue, give its **blast radius** in a few lines:
+  - **Hits**: who or what is affected (users, services, data, other repos), and how much
+  - **Worst case**: what breaks if it's wrong, and how you'd notice
+  - **Way back**: partial undo, backup, or none
+  - **Make it two-way?**: a cheaper reversible route if there is one (flag, expand/contract migration, keep the old field, staged rollout)
+- Then recommend one: go ahead, make it two-way first, or park it in a plan file.
+- Unsure which door → treat as one-way.
 
 ## Phase 2: Reviews
 
@@ -49,7 +67,7 @@ Only after Phase 1 is finished. Both reviews see the current diff, which now inc
 1. **Caveman review**: invoke `caveman-review`. It catches bugs, risks, and nits line by line.
 2. **Standards + spec review**: invoke `mattpocock-skills:code-review`. It checks the diff against the repo's documented standards (plus Fowler smell baseline) and against the originating issue/spec, in parallel sub-agents.
    - Fixed point: the merge-base with the default branch (or `HEAD` for uncommitted-only work). Don't ask for it unless neither resolves. In whole-codebase mode (no diff), skip this review and say so in one line.
-   - If no spec is found, ask the user once where it is; if there isn't one, let it skip the Spec axis.
+   - If no spec is found, ask the user once where it is; if there isn't one, let it skip the Spec axis, and in the same question offer to write a spec plan file (see Plan files) so a later session can create the repo's spec.
    - If the skill is not installed, say so in one line and continue with caveman-review alone.
 3. Show the caveman findings as-is (one line each: location, problem, fix), then the `## Standards` and `## Spec` sections. Drop findings that duplicate a caveman line.
 4. Do not fix anything yet.
@@ -60,7 +78,7 @@ Only after Phase 1 is finished. Both reviews see the current diff, which now inc
    - **Worthwhile**: real improvements that are cheap and safe.
    - **Skip**: subjective, churny, or not worth the diff noise.
    - **Bigger than a nit**: belongs in the refactor plan file (append to it, or create it per the rules above).
-2. Ask the user to confirm the triage, especially anything in Skip. Let them move items between buckets.
+2. Ask the user to confirm the triage, especially anything in Skip. Let them move items between buckets. Tag each item `[2-way]` or `[1-way]`; one-way items carry their blast radius.
 3. Apply the confirmed worthwhile fixes.
 4. If a fix turns out larger or riskier than expected, stop, and ask whether to do it or move it to the plan file.
 

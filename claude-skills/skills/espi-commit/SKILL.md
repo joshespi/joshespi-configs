@@ -67,6 +67,7 @@ Body:
    - Title: commit subject rules, except ≤70 chars.
    - Body: 1-5 one-line bullets in plain words, about one per feature or fix.
    - Add a final `Deploy: <step>` line only if the changes need a manual step (migration, new env var, config change).
+   - Add a `One-way: <change> — <blast radius>` line only if a change is a one-way door per the "Doors" section of `../espi-review/SKILL.md` (hard to revert once merged or deployed). Keep the blast radius to what it hits and the way back, in one line.
    - No headings, intro, file lists, test plan, checklists, or AI attribution. Do not claim tests passed.
 
 7. **Version tag or build number (MANDATORY final section, never skip silently).**
