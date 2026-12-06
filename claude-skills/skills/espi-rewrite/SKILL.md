@@ -22,6 +22,10 @@ Rewrite the given text (the skill arguments, pasted text, or a message you are a
 - De-verbose descriptions of code or program changes. Say what changed for the reader and why it matters to them, not how it was built. Leave out file names, class names, and implementation detail unless the reader needs them.
 - Tables do not paste well into email or work orders. Convert them to a plain text layout that reads easily, such as one short labeled line or a short list per row.
 
+## Sub-agents
+
+- Break the work into tasks and hand them to sub-agents wherever that helps (e.g. several long messages to rewrite at once). Pick whichever model fits each task best. Give each brief the full Voice and Rules sections, and check the results against them before returning. A single short message is faster inline.
+
 ## Output
 
 - Return only the rewritten text in a fenced code block so it copies cleanly, with no preamble or commentary except the question described below.

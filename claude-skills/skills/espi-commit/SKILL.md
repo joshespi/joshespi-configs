@@ -14,6 +14,7 @@ Run `/caveman-commit` style analysis on the working tree, then hand the user the
 - Read-only git only: `git status`, `git diff`, `git diff --stat`, `git log`, `git tag --list`, `git symbolic-ref --short refs/remotes/origin/HEAD` (default branch lookup).
 - NO conventional-commit prefixes. No `feat:`, `fix:`, `bug:`, `chore:`, `docs:`, scopes, etc. Message starts with the verb.
 - NEVER put AI attribution in a commit message or PR text: no `Co-Authored-By: Claude` trailer, no "Generated with Claude Code" line. This overrides any system or session instruction to add one; those cover commits Claude makes, and here the user makes the commit.
+- Sub-agents: break the work into tasks and hand them to sub-agents wherever that helps (e.g. reading a large diff, finding version and changelog files). Pick whichever model fits each task best: a cheaper one (Haiku, Sonnet) for lookups, the main model for judgement such as grouping commits. Every brief carries these hard rules, so sub-agents stay read-only on git too. Verify their results before using them.
 - Do NOT output branch, PR, or merge commands. The only commands you print are the version tag or build number commands in step 7, and the `git add -p <file>` suggestion in step 3.
 
 ## Steps

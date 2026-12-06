@@ -13,6 +13,7 @@ Four phases, in order: simplify, reviews, fix nits, test coverage. Do not skip a
 - Every change you propose or discuss gets a door label (see Doors). A one-way door is never applied without the user's yes, after you've stated its blast radius.
 - NEVER commit, push, stage, tag, or touch GitHub. Leave changes in the working tree. When done, suggest `/espi-commit`.
 - Review the current diff (working tree vs. default branch/HEAD) unless the user names a different target.
+- Sub-agents: break the work into tasks and hand them to sub-agents wherever that helps (parallel reviews, coverage checks, test writing, plan-file lookups). Pick whichever model fits each task best: a cheaper one (Haiku, Sonnet) for lookups and mechanical edits, the main model for judgement-heavy work. Every brief is self-contained and carries these hard rules. Verify each result yourself before acting on it, and judgement calls still go to the user.
 - If there is no diff to review (repo has no commits so no HEAD, everything is untracked, or the diff is empty), do NOT ask for a scope. Assume the user wants the ENTIRE codebase reviewed: all tracked and untracked source files, excluding gitignored files, dependencies, build output, and lockfiles. Say in one line that you're reviewing the whole codebase, then proceed. Pass that file set explicitly to `simplify` and `caveman-review` in place of a diff, and use it as the coverage target in Phase 4.
 
 ## Phase 1: Simplify
