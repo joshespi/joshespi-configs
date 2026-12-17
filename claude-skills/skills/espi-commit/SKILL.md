@@ -23,6 +23,7 @@ Run `/caveman-commit` style analysis on the working tree, then hand the user the
 2. **Release files check (before writing commits).** Find files that carry a version or release notes: CHANGELOG*/HISTORY*/RELEASES*, and version files (`*.toc` `## Version:`, package.json, pyproject.toml, Cargo.toml, VERSION, plugin manifests, etc.). Also run `git tag --list --sort=-v:refname`.
    - If there are no tags, do not start tagging; step 7 uses a build number instead. Still bump version files that exist.
    - If there are no tags and no version files, do not invent a version: skip the bump and the tag, and add changelog entries only in the file's existing style. If there is no changelog either, skip this step.
+   - If there is no changelog: keep planning commits, and at the end ask (AskUserQuestion) whether to write a plan file for adding one (file name, format such as Keep a Changelog, first entry from recent tags or log). Write the plan only on yes; do not create the changelog itself.
    - If tags or version files exist, decide the next version now (patch/minor/major, one-line reason), using the highest tag AND the version files. Pick a version no existing tag uses. Never plan to move or delete an existing tag.
    - If the repo has a changelog: make sure it has an entry for the new version covering these changes. Rename an "Unreleased" heading to the new version, or add a new entry in the file's existing style. Do not invent entries for past versions.
    - If version files exist: bump every one to the new version so they agree with each other and the tag.

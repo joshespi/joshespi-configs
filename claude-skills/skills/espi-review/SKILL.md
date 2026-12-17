@@ -111,6 +111,7 @@ Short summary only:
 - Plan file paths, if any were written
 - Which nits and security findings were fixed, which were skipped or parked
 - Tests added/fixed, test run result, and coverage gaps left open
+- Changelog: if the repo has one (CHANGELOG*/HISTORY*/RELEASES*) and no entry or "Unreleased" line covers these changes, say so in one line; `/espi-commit` writes it. If there is none, say so and note `/espi-commit` will offer a plan for one.
 - Next step: `/espi-commit`
 
 ## Output style
