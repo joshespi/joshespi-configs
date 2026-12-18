@@ -7,11 +7,11 @@ description: Work a refactor/test plan file (or several, or plain instructions) 
 
 Goal: every item in the plan done and verified, and only the plan file's header line left, so it is ready to delete. Main agent orchestrates; sub-agents do the reading and editing. Talk caveman high throughout (see Output style).
 
-Plan files follow the "Plan files" section of `../espi-review/SKILL.md` (location, how to find them, section fields, header line). Door labels and blast radius follow its "Doors" section. Read both sections once before Phase 1. When removing sections, keep the header line; the file is finished when only the header line remains.
+Plan files follow the "Plan files" section of `../espi-review/SKILL.md` (location, how to find them, section fields, header line). Door labels and blast radius follow its "Doors" section. Follow its "Shared rules" section too. Read all three sections once before Phase 1. When removing sections, keep the header line; the file is finished when only the header line remains.
 
 ## Hard rules
 
-- ALWAYS ask the user (AskUserQuestion) on judgement calls: open questions in the plan, unclear scope, a task that grows past its plan, a fix that changes behavior or public API. Batch related questions into one prompt.
+- ALWAYS ask the user (AskUserQuestion) on judgement calls: open questions in the plan, unclear scope, a task that grows past its plan, a major user behavior change, a public API change that is a one-way door. Fixes that fit Default yes need no ask. Batch related questions into one prompt.
 - NEVER commit, push, stage, tag, or touch GitHub. Same for sub-agents. Leave changes in the working tree.
 - Never trust a sub-agent's report alone. Check its `git diff --stat` and run the verify command before marking a task done.
 - Never weaken or delete an assertion to get tests green. Code wrong → stop and ask.

@@ -9,12 +9,21 @@ Four phases, in order: simplify, reviews, fix nits, test coverage. Do not skip a
 
 ## Hard rules
 
-- ALWAYS ask the user (AskUserQuestion) on judgement calls. Never silently decide scope, skip a finding, or pick between reasonable approaches. Batch related questions into one prompt.
+- Follow the Shared rules below.
+- ALWAYS ask the user (AskUserQuestion) on judgement calls, except fixes that Default yes covers. Never silently decide scope, skip a finding, or pick between reasonable approaches. Batch related questions into one prompt.
 - Every change you propose or discuss gets a door label (see Doors). A one-way door is never applied without the user's yes, after you've stated its blast radius.
 - NEVER commit, push, stage, tag, or touch GitHub. Leave changes in the working tree. When done, suggest `/espi-commit`.
 - Review the current diff (working tree vs. default branch/HEAD) unless the user names a different target.
 - Sub-agents: break the work into tasks and hand them to sub-agents wherever that helps (parallel reviews, coverage checks, test writing, plan-file lookups). Pick whichever model fits each task best: a cheaper one (Haiku, Sonnet) for lookups and mechanical edits, the main model for judgement-heavy work. Every brief is self-contained and carries these hard rules. Verify each result yourself before acting on it, and judgement calls still go to the user.
 - If there is no diff to review (repo has no commits so no HEAD, everything is untracked, or the diff is empty), do NOT ask for a scope. Assume the user wants the ENTIRE codebase reviewed: all tracked and untracked source files, excluding gitignored files, dependencies, build output, and lockfiles. Say in one line that you're reviewing the whole codebase, then proceed. Pass that file set explicitly to `simplify` and `caveman-review` in place of a diff, and use it as the coverage target in Phase 4.
+
+## Shared rules
+
+Other espi skills read this section, so keep its name.
+
+- **Default yes**: a worthwhile two-way fix that makes the code more correct, cleaner, faster, safer, or DRYer is pre-approved. Apply it and list it in the summary. Ask only about one-way doors, real judgement calls, and major user behavior changes (anything that changes what a user sees or does). Always call out major user behavior changes, even once approved.
+- **Explain simply**: when asking or summarizing, use plain words and short sentences. Say what changes and why it matters, not how the code works. One line per item. Caveman still applies, but clarity beats brevity.
+- **Sub-agent size**: keep each sub-agent under ~150k tokens. Split big tasks, and put the limit in the brief. A little over is fine; well over is not.
 
 ## Phase 1: Simplify
 
@@ -82,8 +91,8 @@ Only after Phase 1 is finished. All three reviews see the current diff, which no
    - **Worthwhile**: real improvements that are cheap and safe.
    - **Skip**: subjective, churny, or not worth the diff noise.
    - **Bigger than a nit**: belongs in the refactor plan file (append to it, or create it per the rules above).
-2. Ask the user to confirm the triage, especially anything in Skip. Never put a security finding in Skip without the user's explicit yes. Let them move items between buckets. Tag each item `[2-way]` or `[1-way]`; one-way items carry their blast radius.
-3. Apply the confirmed worthwhile fixes.
+2. Tag each item `[2-way]` or `[1-way]`; one-way items carry their blast radius. Apply Default-yes items. Ask the user about the rest, especially anything in Skip, and let them move items between buckets. Never put a security finding in Skip without the user's explicit yes.
+3. Apply the confirmed fixes.
 4. If a fix turns out larger or riskier than expected, stop, and ask whether to do it or move it to the plan file.
 
 ## Phase 4: Test coverage
@@ -101,7 +110,7 @@ Runs last so it checks the final code, including Phase 1 and 3 changes.
    - **Do now**: simple corrections. Update a stale assertion, fix a test broken by the change, add a few focused cases to an existing test file using its existing patterns and fixtures.
    - **Plan file**: larger overhauls. New test harness or framework, big fixture/mock rework, restructuring a suite, covering a large untested module, flaky or slow suite fixes. Write to the test plan file per the rules above.
    - **Skip**: trivial code not worth a test (pure wiring, generated code, config).
-6. Ask the user to confirm the triage before writing tests.
+6. Do-now tests count as Default yes. Ask the user about Plan file and Skip items before writing them up.
 7. Apply the Do-now tests, then rerun the affected tests and show pass/fail. Never weaken or delete an assertion just to get green; if a test fails because the code is wrong, stop and ask.
 
 ## Wrap-up
