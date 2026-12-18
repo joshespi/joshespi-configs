@@ -24,7 +24,7 @@ Rewrite the given text (the skill arguments, pasted text, or a message you are a
 
 ## Sub-agents
 
-- Break the work into tasks and hand them to sub-agents wherever that helps (e.g. several long messages to rewrite at once). Pick whichever model fits each task best. Give each brief the full Voice and Rules sections, and check the results against them before returning. A single short message is faster inline.
+- Break the work into tasks and hand them to sub-agents wherever that helps (e.g. several long messages to rewrite at once). Pick whichever model fits each task best. Give each brief the full Voice and Rules sections, and check the results against them before returning. A single short message is faster inline. Keep each under ~150k tokens and say so in the brief.
 
 ## Output
 
